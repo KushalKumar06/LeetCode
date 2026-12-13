@@ -2,11 +2,11 @@ class Solution {
 public:
     bool backspaceCompare(string s, string t) {
         int off1 = 0;
+        int off2 = 0;
 
         for(int i = 0; i<s.size(); i++){
-            if(s[i] != '#'){
-                s[off1++] = s[i];
-            }
+            if(s[i] != '#')
+            s[off1++] = s[i];
 
             else{
                 if(off1 > 0)
@@ -14,11 +14,9 @@ public:
             }
         }
 
-        int off2 = 0;
-        for(int i =0 ;i<t.size(); i++){
-            if(t[i] != '#'){
-                t[off2++] = t[i];
-            }
+        for(int i = 0 ; i<t.size(); i++){
+            if(t[i] != '#')
+            t[off2++] = t[i];
 
             else{
                 if(off2 > 0)
