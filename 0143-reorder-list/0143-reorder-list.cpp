@@ -11,10 +11,6 @@
 class Solution {
 public:
     void reorderList(ListNode* head) {
-
-        if(head == NULL || head->next == NULL)
-        return;
-
         ListNode* slow = head;
         ListNode* fast = head;
 
@@ -23,31 +19,31 @@ public:
             fast = fast->next->next;
         }
 
+        ListNode* tHead = slow->next;
         ListNode* prev = NULL;
         ListNode* next = NULL;
-        ListNode* curr = slow->next;
 
         slow->next = NULL;
 
-        while(curr != NULL){
-            next = curr->next;
-            curr->next = prev;
-            prev = curr;
-            curr = next;
+        while(tHead != NULL){
+            next = tHead->next;
+            tHead->next = prev;
+            prev = tHead;
+            tHead = next;
         }
 
-        ListNode* first = head;
-        ListNode* second = prev;
+        ListNode* h1 = head;
+        ListNode* h2 = prev;
 
-        while(second != NULL){
-            ListNode* temp1 = first->next;
-            ListNode* temp2 = second->next;
+        while(h2 != NULL){
+            ListNode* next1 = h1->next;
+            ListNode* next2 = h2->next;
 
-            first->next = second;
-            second->next = temp1;
+            h1->next = h2;
+            h2->next = next1;
 
-            first = temp1;
-            second = temp2;
+            h1 = next1;
+            h2 = next2;
         }
     }
 };
