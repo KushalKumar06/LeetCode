@@ -1,29 +1,44 @@
 class Solution {
 public:
     int search(vector<int>& nums, int target) {
-        int s = 0;
-        int e = nums.size()-1;
-        while(s<=e){
-            int mid = s+(e-s)/2;
+        int n = nums.size();
+        int low = 0;
+        int high = n-1;
+
+        while(low <= high){
+            int mid = low + (high-low)/2;
 
             if(nums[mid] == target)
             return mid;
 
-            if(nums[s]<=nums[mid]){
-                if(nums[s] <= target && nums[mid] > target)
-                e = mid - 1;
-                else
-                s = mid + 1;
+            else if(nums[mid] > nums[n-1]){ //part1
+                if(nums[mid] < target)
+                low = mid + 1;
+
+                else{
+                    if(nums[0] > target)
+                    low = mid + 1;
+                    else
+                    high = mid - 1;
+                }
+
+                //continue;
             }
 
-            else{
-                if(nums[e]>= target && nums[mid] < target)
-                s = mid + 1;
+            else{  //part2
+                if(nums[mid] > target)
+                high = mid - 1;
 
-                else
-                e = mid - 1;
-            }   
+                else{
+                    if(nums[n-1] < target)
+                    high = mid - 1;
+                    else
+                    low = mid + 1;
+                }
+                //continue;
+            }
         }
+
         return -1;
     }
 };
